@@ -43,7 +43,7 @@
 		404: {error: error message}
 
 # Data templates
-### CoinMarketData:
+### CoinMarketData
 	name:
 		type: String
 		example: "Bitcoin"
@@ -54,22 +54,24 @@
 	current_quote:
 		type: Quote
 
-### Quote:
+### Quote
 	price:
-		type: Price
+		type: double
 	deltas:
 		type: List<Delta>
 	market_cap:
 		type: double
 	24h_volume:
 		type: double
-### Price:
+	last_update_timestamp:
+		type: Long
+### Price
 	price: 
 		type: double
 	timestamp:
 		type: long
 
-### Delta:
+### Delta
 	interval:
 		type: enum
 		values: ONE_HOUR, FOUR_HOUR, ONE_DAY, SEVEN_DAY, THIRTY_DAY
