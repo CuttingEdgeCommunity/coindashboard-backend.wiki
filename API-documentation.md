@@ -59,7 +59,10 @@
 		type: Price
 	deltas:
 		type: List<Delta>
-	
+	market_cap:
+		type: double
+	24h_volume:
+		type: double
 ### Price:
 	price: 
 		type: double
@@ -88,11 +91,27 @@
 		type: bool
 	contract_address:
 		type: String
+	links:
+		type: List<Link>
+	description:
+		type: String
+
+### Link
+	title:
+		type: String
+	url:
+		type: String
 
 ### CoinInfo
 	name:
+		type: String
 	symbol:
+		type: String
 	image_url:
+		type: String
+	current_quote:
+		type: Quote
+
 
 
 	
