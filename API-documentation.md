@@ -1,5 +1,5 @@
 # EndPoints
-## GET:
+## GET
 ### api/coins/{name}/marketdata
 	query params:	
 		vs_currency:
