@@ -1,6 +1,7 @@
 For the database we use MongoDB
 
 # Schemas
+```
 Coins: {
 	- ObjectId
 	- name
@@ -37,3 +38,4 @@ Coins: {
 order: {
 	order: [name] : ie. ["bitcoin", "ethereum"]
 }
+```
