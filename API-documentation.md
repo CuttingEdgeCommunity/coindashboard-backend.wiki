@@ -10,8 +10,12 @@
 			description: currency for comparison
 			required: false
 			default: “usd”
+	parameter validation:
+		name: not blank, max size: 50
+		vs_currency: not blank, max size: 10	
 	return: 
 		200: coinMarketData
+		400: example: "name has to be smaller or equal to 50 characters"
 		404: {error: error message}
 			example: {error: “Could not find coin: sadf”}
 
@@ -25,24 +29,34 @@
 			type: long
 			description: timestamp end for the chart
 			required: true
+	parameter validation:
+		name: not blank, max size: 50
+		chart_from, chart_to: 0 <= timestamp <= current time in milliseconds from epoch
 	return: 
 		200: List<Price>
+		400: example: "Timestamp must be in range from epoch to now"
 		404: {error: error message}
 			example: {error: “Could not find coin: sadf”}
 ### api/coins/{name}
+	parameter validation:
+		name: not blank, max size: 50
 	return: 
 		200: CoinDetails
+		400: example: "name has to be smaller or equal to 50 characters"
 		404: {error: error message}
 			example: {error: “Could not find coin: sadf”}
-
 ### api/coins 
 	query params: 
 		take: 
 			type: int 
 		page: 
 			type: int
+	parameter validation:
+		take: <= 0 <= 300
+		page: >= 0
 	return: 
 		200: List<CoinInfo>
+		400: "Take has to be bigger or equal to 0"
 		404: {error: error message}
 
 # Data templates
