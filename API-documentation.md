@@ -1,3 +1,6 @@
+# Swagger
+[Swagger](https://app.swaggerhub.com/apis-docs/JOACHIMSZEWIOR/SIP-Blockchain/1.0.0#/CoinInfo)
+
 # EndPoints
 ## GET
 ### api/coins/{name}/marketdata
