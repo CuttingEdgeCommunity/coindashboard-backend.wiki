@@ -28,3 +28,6 @@ uses coingecko since it's api is minute based vs month based cmc.
 ## CRUD
  - For now the Queries class implements three Interfaces - get create and update. This will be rewritten as CQRS (SIB-143)
  - Uses MongoTemplate to communicate with the mongo database
+# Controller
+Uses hibernate validator to validate the requests.
+Uses Cache Service to get the response.
