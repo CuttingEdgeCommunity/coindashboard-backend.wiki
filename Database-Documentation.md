@@ -6,6 +6,7 @@ Coins: {
 	- ObjectId
 	- name
 	- symbol
+	- market_cap_rank
 	- image_url
 	- genesis_date
 	- is_token
@@ -33,9 +34,5 @@ Coins: {
 			- timestamp
 		}]
 	}
-}
-
-order: {
-	order: [name] : ie. ["bitcoin", "ethereum"]
 }
 ```
