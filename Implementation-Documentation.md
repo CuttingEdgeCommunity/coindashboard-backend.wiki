@@ -18,7 +18,14 @@ When a user requests data they don't get the answer directly from the database, 
 Right now it's reset every second, but ideally it would reset based on events emitted by the crud service (SIB-142).
 ## DatabaseUpdater
  - Every ~1.5 second gets top n coins and uses crud service to update the current quote of the coins (price, mc, 24hvol, deltas).
- - Every 5 minutes uses crud service to update the charts of all coins. 
+ - Every 5 minutes uses crud service to update the charts of all coins.
+ - Methods:
+  * currentQuoteUpdates() 
+    runs every 1500 ms 
+    returns: boolean
+  * chartUpdate() 
+     runs every 5000 ms 
+     returns: boolean
 ## MongoInit
 The class responsible for initiating the database. 
 1. Gets top n coins.
