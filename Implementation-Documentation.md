@@ -7,11 +7,20 @@ Each api communicator (coingecko, coinmarketcap, etc.) implements the ApiCommuni
 ## ApiHolder
 This class aggregates every implemented api communicator and makes it really easy to implement more communicators in the future
 The order of providers is dictated by the Api Provider Enum
-## Implementing a new api
-New Api communicators should be implemented in the following format:
- - [providername]ApiCommunicator is a facade that must implement the ApiCommunicator Interface
- - [providername]Client is used for communication between the facade and the provider and should use the ApiClient
- - [providername]Parser is used for parsing the result from the client to dtos. SIB-122 refactors this to use the builder pattern
+## Api Communicator Facade Implementation
+### Api communicators are implemented in the following format:
+ - [providername]Facade is a facade that extends ApiCommunicatorFacadeTemplate and implements methods from the IApiMethods Interface.
+ - [providername]Client is used for communication between the facade and the provider.
+ - [providername][Method]Builder is used for parsing the result from the client to models.
+ - [providername]FieldNameMapper is a collection of field names in the response jsons from providers.
+ - [providername]Translator is a class used for translation from symbols to whatever the provider needs.
+ - The providers name is in ApiProviderEnum.
+### Implementing a new method
+ - Add the header to IApiMethods interface.
+ - Add the method to ApiCommunicatorMethodEnum.
+ - Add the method to ApiHolder.
+ - Add the method call to ApiCommunicatorFacadeTemplate#executeMethod
+ - Implement the method for all api providers.
 # Services
 ## Cache
 When a user requests data they don't get the answer directly from the database, but from the cache. This improves the performance of the application.
