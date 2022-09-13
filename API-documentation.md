@@ -1,5 +1,5 @@
 # Swagger
-[Swagger](https://app.swaggerhub.com/apis-docs/JOACHIMSZEWIOR/SIP-Blockchain/1.0.0#/CoinInfo)
+[Swagger](http://52.149.99.13/api/swagger-ui/index.html#/)
 
 # EndPoints
 ## GET
@@ -57,6 +57,13 @@
 	return: 
 		200: List<CoinInfo>
 		400: "Take has to be bigger or equal to 0"
+		404: {error: error message}
+
+### api/coins/search/{regex}
+	parameter validation:
+		regex: not blank, max size: 50
+	return: 
+		200: List<CoinSearchResult>
 		404: {error: error message}
 
 # Data templates
@@ -131,6 +138,14 @@
 	current_quote:
 		type: Quote
 
-
+### CoinSearchResult
+	name:
+		type: String
+	symbol:
+		type: String
+	image_url:
+		type: String
+	marketCapRank:
+		type: int
 
 	
