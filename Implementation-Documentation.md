@@ -47,3 +47,6 @@ uses coingecko since it's api is minute based vs month based cmc.
 # Controller
 Uses hibernate validator to validate the requests.
 Uses Cache Service to get the response.
+# Environment Post Processors
+## SecretsPostProcessor
+It's a type of custom **EnvironmentPostProcessor** that decrypts encrypted configuration properties before application start.
