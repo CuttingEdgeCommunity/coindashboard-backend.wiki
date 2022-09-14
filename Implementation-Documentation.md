@@ -50,3 +50,12 @@ Uses Cache Service to get the response.
 # Environment Post Processors
 ## SecretsPostProcessor
 It's a type of custom **EnvironmentPostProcessor** that decrypts encrypted configuration properties before application start.
+### How to add a secret
+1. Populate a secret property with encrypted value
+2. Add property name to **secret.properties** property, which is a space separated list of values, to notify SecretsPostProcessor that the property is a secret and needs to be decrypted
+### Log message types 
+* `[INFO] "Successfully decrypted all properties"` - all values were found and successfully decrypted
+* `[WARN] "Can't decrypt N properties [ property_1 ... property_N ]"` - at least one value was not successfully decrypted
+* `[WARN] "Can't find N properties [ property_1 ... property_N ]"` - at least one value was not found
+* `[WARN] "Can't fetch decrypted properties into configuration"` - problems during reading properties string occured
+* `[ERR] "Can't find secret key and/or iv"`  - no key or iv configuration variables provided
