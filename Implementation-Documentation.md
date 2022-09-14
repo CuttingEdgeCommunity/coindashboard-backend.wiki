@@ -49,7 +49,9 @@ Uses hibernate validator to validate the requests.
 Uses Cache Service to get the response.
 # Environment Post Processors
 ## SecretsPostProcessor
-It's a type of custom **EnvironmentPostProcessor** that decrypts encrypted configuration properties before application start.
+It's a type of custom **EnvironmentPostProcessor** that decrypts encrypted configuration properties before application start. In order to get SecretsPostProcessor to work provide:
+* `secret.key` - 192 bits long (ends with equivalent of == symbols ascii codes)
+* `secret.iv` - 128 bits long
 ### How to add a secret
 1. Populate a secret property with encrypted value
 2. Add property name to **secret.properties** property, which is a space separated list of values, to notify SecretsPostProcessor that the property is a secret and needs to be decrypted
