@@ -6,5 +6,5 @@ In order to add a secret, an Individual has to have **administrator rights** for
 Secrets can be accessed in **GitHub Actions** just like environmental variables:
 `${{ secrets.NAME_OF_THE_SECRET }}`
 Keep in mind, that trying to print a secret results in masking the value by **GitHub's Actions** environment.
-Since **GitHub Actions** server is considered to be a trusted host environment, it is safe to pass secrets to dedicated file that can be read by the application, which is indeed what our solution implements
+Since **GitHub Actions** server is considered to be a trusted host environment, it is safe to pass secrets to dedicated file that can be read by the application, which is indeed what our solution implements.
  
